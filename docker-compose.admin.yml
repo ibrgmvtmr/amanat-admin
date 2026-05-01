@@ -1,0 +1,17 @@
+services:
+  amanat-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: amanat-admin:latest
+    container_name: amanat-admin
+    env_file:
+      - .env
+    environment:
+      RUN_MIGRATIONS: "1"
+      GUNICORN_WORKERS: "1"
+      GUNICORN_THREADS: "2"
+      GUNICORN_TIMEOUT: "60"
+    ports:
+      - "8081:8000"
+    restart: unless-stopped
